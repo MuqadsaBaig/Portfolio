@@ -17,6 +17,7 @@ export const PROJECTS: ProjectRecord[] = [
     ],
     technologies: ['NestJS', 'TypeScript', 'PostgreSQL', 'Supabase', 'Redis', 'TypeORM', 'Socket.IO', 'JWT', 'Docker'],
     category: 'platform', status: ContentStatus.Published, order: 1, accent: '#B7673C',
+    imageUrl: '/assets/alpha-insights-dashboard.png',
     architecture: ['Authenticated client', 'NestJS API + RBAC', 'Redis cache', 'PostgreSQL / Supabase', 'Socket.IO updates'],
   },
   {
@@ -34,6 +35,7 @@ export const PROJECTS: ProjectRecord[] = [
     ],
     technologies: ['RAG', 'MCP', 'Transformer LLM', 'Conversational AI'],
     category: 'ai', status: ContentStatus.Published, order: 2, accent: '#929AA2',
+    imageUrl: '/assets/sera-ai-dashboard.png',
     architecture: ['User prompt', 'Context retrieval', 'MCP tool access', 'LLM reasoning', 'Grounded response'],
   },
   {
@@ -78,4 +80,6 @@ export const SKILL_GROUPS = [
   { number: '05', title: 'AI & LLM integration', summary: 'Grounded assistants connected to real application context.', skills: ['RAG', 'MCP', 'LLM integration', 'Conversational AI'] },
   { number: '06', title: 'Security & access', summary: 'Defense in depth across APIs and tenant boundaries.', skills: ['JWT', 'RBAC', 'Multi-tenant authorization', 'API security'] },
   { number: '07', title: 'DevOps & tools', summary: 'Consistent delivery, monitoring, and documentation.', skills: ['Docker', 'Git / GitHub', 'Swagger / OpenAPI', 'Sentry', 'SMTP', 'AWS / Azure basics'] },
+  { number: '08', title: 'Testing & quality', summary: 'Confidence through deliberate validation and review.', skills: ['Unit testing', 'Integration testing', 'API testing', 'Code review', 'Debugging', 'Error monitoring'] },
+  { number: '09', title: 'System architecture', summary: 'Clear boundaries for products that need to grow.', skills: ['System design', 'Multi-tenant systems', 'Service boundaries', 'Data flows', 'Performance', 'Scalability'] },
 ] as const;

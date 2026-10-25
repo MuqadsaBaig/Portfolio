@@ -31,6 +31,10 @@ type Filter = 'all' | 'platform' | 'ai' | 'full-stack';
               <span>NestJS</span><i>•</i><span>Node.js</span><i>•</i><span>TypeScript</span><i>•</i><span>React</span><i>•</i><span>Angular</span><i>•</i><span>PostgreSQL</span><i>•</i><span>Redis</span><i>•</i><span>Docker</span>
             </div>
             <p class="hero-intro hero-step">{{ config.profile.introduction }}</p>
+            <div class="hero-console hero-step" aria-label="Current engineering focus">
+              <span><i></i> portfolio.ts</span>
+              <code><b>const</b> focus = [<em>'scalable APIs'</em>, <em>'polished UI'</em>, <em>'AI workflows'</em>];</code>
+            </div>
             <div class="hero-actions">
               <a class="button primary" href="#work" appMagnetic data-cursor="Explore">View projects <span>→</span></a>
               <a class="button ghost" href="#contact" appMagnetic data-cursor="Connect">Contact me <span>↗</span></a>
@@ -41,8 +45,9 @@ type Filter = 'all' | 'platform' | 'ai' | 'full-stack';
             <div class="portrait-glow" aria-hidden="true"></div>
             <div class="portrait-orbit portrait-orbit-one" aria-hidden="true"></div>
             <div class="portrait-orbit portrait-orbit-two" aria-hidden="true"></div>
+            <div class="portrait-code" aria-hidden="true"><span>01</span><code>BUILD / SHIP / SCALE</code></div>
             <div class="portrait-topline"><span>{{ config.profile.location }}</span><i>FULL STACK · 2026</i></div>
-            <img src="/assets/muqadsa-portrait.png" alt="Muqadsa Nawaz, Full Stack Developer" width="928" height="1694" fetchpriority="high">
+            <img src="/assets/muqadsa-portrait-copper-v2.png" alt="Muqadsa Nawaz, Full Stack Developer" width="928" height="1695" fetchpriority="high">
             <figcaption>
               <div><span>Engineering focus</span><strong>Backend · Frontend · AI</strong></div>
               <div><span>Based in</span><strong>{{ config.profile.location }}</strong></div>
@@ -63,6 +68,11 @@ type Filter = 'all' | 'platform' | 'ai' | 'full-stack';
             <p>At Tech Crusades, I own features end to end—from requirement analysis and design through testing, documentation, and deployment—while working closely with product, frontend, and QA teams.</p>
           </div>
           <div class="principles">@for (principle of config.principles; track principle; let index = $index) { <div><b>0{{ index + 1 }}</b><span>{{ principle }}</span></div> }</div>
+          <div class="developer-stats" aria-label="Portfolio highlights">
+            <div><strong>3+</strong><span>Years building<br>production software</span></div>
+            <div><strong>{{ projects.length }}</strong><span>Featured product<br>case studies</span></div>
+            <div><strong>E2E</strong><span>Architecture through<br>deployment</span></div>
+          </div>
         </div>
       </section>
 
@@ -164,10 +174,10 @@ type Filter = 'all' | 'platform' | 'ai' | 'full-stack';
             <div class="section-index light"><span>06</span><p>Start a conversation</p></div>
             <h2>Have a hard problem?<br><em>Let’s make it tractable.</em></h2>
             <p>For product engineering, backend architecture, full-stack development, or AI integration work.</p>
-            <a [href]="'mailto:' + config.profile.email">{{ config.profile.email }} <span>↗</span></a>
+            <a class="contact-email-link" [href]="'mailto:' + config.profile.email">{{ config.profile.email }}</a>
             <div class="contact-links">
-              <span>LinkedIn <small>Profile link not provided</small></span>
-              <span>GitHub <small>Profile link not provided</small></span>
+              <a [href]="config.social.linkedin" target="_blank" rel="noreferrer">LinkedIn <small>Connect professionally ↗</small></a>
+              <a [href]="config.profile.phoneUrl">Phone <small>{{ config.profile.phone }}</small></a>
             </div>
           </div>
           <form class="contact-form" [formGroup]="contactForm" (ngSubmit)="submitContact()" novalidate>
@@ -233,7 +243,7 @@ export class HomeComponent {
       next: ({ message }) => { this.formMessage.set(message); this.contactForm.reset(); },
       error: (error: HttpErrorResponse) => {
         this.formError.set(true);
-        this.formMessage.set(error.status === 0 ? 'The message service is offline. Please email me directly at muqadsanawaz20@gmail.com.' : 'Your message could not be sent. Please try again or use email.');
+        this.formMessage.set(error.status === 0 ? `The message service is offline. Please email me directly at ${this.config.profile.email}.` : 'Your message could not be sent. Please try again or use email.');
       },
     });
   }
