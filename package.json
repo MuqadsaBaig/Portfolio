@@ -1,0 +1,23 @@
+{
+  "name": "muqadsa-nawaz-portfolio",
+  "version": "1.0.0",
+  "private": true,
+  "workspaces": ["apps/*", "packages/*"],
+  "scripts": {
+    "dev": "npm run build -w @portfolio/shared && concurrently -n WEB,API -c cyan,green \"npm run start -w @portfolio/web\" \"npm run start:dev -w @portfolio/api\"",
+    "dev:full": "docker compose up -d postgres && npm run dev",
+    "db:up": "docker compose up -d postgres",
+    "db:down": "docker compose down",
+    "build": "npm run build -w @portfolio/shared && npm run build -w @portfolio/api && npm run build -w @portfolio/web",
+    "test": "npm run test -w @portfolio/api && npm run test -w @portfolio/web",
+    "typecheck": "npm run typecheck -w @portfolio/shared && npm run typecheck -w @portfolio/api && npm run typecheck -w @portfolio/web",
+    "format": "prettier --write \"{apps,packages}/**/*.{ts,html,css,json,md}\""
+  },
+  "devDependencies": {
+    "concurrently": "^9.2.1",
+    "prettier": "^3.6.2"
+  },
+  "engines": {
+    "node": ">=20.19"
+  }
+}
