@@ -13,9 +13,9 @@ export class RevealDirective implements OnDestroy {
     afterNextRender(() => {
       const node = this.element.nativeElement;
       if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-      this.animation = gsap.fromTo(node, { autoAlpha: 0, y: 34 }, {
-        autoAlpha: 1, y: 0, duration: .85, delay: this.revealDelay / 1000,
-        ease: 'power3.out', clearProps: 'transform,opacity,visibility',
+      this.animation = gsap.fromTo(node, { autoAlpha: 0, y: 48, scale: .985, filter: 'blur(9px)' }, {
+        autoAlpha: 1, y: 0, scale: 1, filter: 'blur(0px)', duration: .95, delay: this.revealDelay / 1000,
+        ease: 'power3.out', clearProps: 'transform,opacity,visibility,filter',
         scrollTrigger: { trigger: node, start: 'top 88%', once: true },
       });
     });

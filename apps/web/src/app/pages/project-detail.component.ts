@@ -17,6 +17,12 @@ import { RevealDirective } from '../shared/reveal.directive';
           <p>{{ item.summary }}</p>
           <div class="tag-list">@for (technology of item.technologies; track technology) { <span>{{ technology }}</span> }</div>
         </header>
+        @if (item.imageUrl) {
+          <figure class="case-preview" appReveal>
+            <div class="window-bar"><i></i><i></i><i></i><span>{{ item.slug }} / interface preview</span></div>
+            <img [src]="item.imageUrl" [alt]="item.title + ' dashboard interface'">
+          </figure>
+        }
         <section class="case-overview" appReveal>
           <div><span>Challenge</span><h2>The product problem</h2></div>
           <p>{{ item.problem }}</p>
@@ -35,7 +41,7 @@ import { RevealDirective } from '../shared/reveal.directive';
           <ol>@for (point of item.contribution; track point; let index = $index) { <li><b>0{{ index + 1 }}</b><p>{{ point }}</p></li> }</ol>
         </section>
         <aside class="case-note">
-          <span>Asset note</span><p>Public screenshots, repository links, and demos have not been supplied. This presentation intentionally avoids confidential product assets and private source code.</p>
+          <span>Asset note</span><p>{{ item.imageUrl ? 'The interface preview above was supplied for this portfolio. Private implementation details and source code remain excluded.' : 'Public screenshots, repository links, and demos have not been supplied. This presentation intentionally avoids confidential product assets and private source code.' }}</p>
         </aside>
         <nav class="case-next" aria-label="Project navigation"><p>Continue exploring</p><a routerLink="/" fragment="work">View all selected work <span>↗</span></a></nav>
       } @else {

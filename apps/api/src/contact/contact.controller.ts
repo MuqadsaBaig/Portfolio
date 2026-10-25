@@ -12,7 +12,7 @@ export class ContactController {
   constructor(private readonly contact: ContactService) {}
   @Public() @Post('contact') async submit(@Body() dto: ContactDto) {
     await this.contact.create(dto);
-    return { message: 'Thanks — your message has been received.' };
+    return { message: 'Thanks — your message has been emailed to Muqadsa.' };
   }
   @ApiBearerAuth() @Roles(AdminRole.Admin) @Get('admin/messages') list() { return this.contact.list(); }
   @ApiBearerAuth() @Roles(AdminRole.Admin) @Patch('admin/messages/:id/reviewed') review(@Param('id') id: string) { return this.contact.review(id); }
