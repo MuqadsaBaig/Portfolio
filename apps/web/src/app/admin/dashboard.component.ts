@@ -11,7 +11,6 @@ interface ContentBlock {
   id: string; kind: string; title: string; slug: string; data: Record<string, unknown>;
   status: ContentStatus; order: number;
 }
-
 @Component({
   standalone: true,
   imports: [ReactiveFormsModule],
@@ -116,7 +115,7 @@ export class DashboardComponent implements OnInit {
     const body = new FormData(); body.append('file', file);
     this.uploading.set(true); this.uploadError.set(false); this.uploadMessage.set('Uploading image…');
     this.http.post<{ url: string }>(`${this.baseUrl}/uploads`, body).pipe(finalize(() => this.uploading.set(false))).subscribe({
-      next: ({ url }) => { this.projectForm.controls.imageUrl.setValue(`${environment.apiUrl.replace(/\/api\/?$/, '')}${url}`); this.uploadMessage.set('Image uploaded and attached.'); input.value = ''; },
+      next: ({ url }) => { this.projectForm.controls.imageUrl.setValue(/^https?:\/\//.test(url) ? url : `${environment.apiUrl.replace(/\/api\/?$/, '')}${url}`); this.uploadMessage.set('Image uploaded and attached.'); input.value = ''; },
       error: () => { this.uploadError.set(true); this.uploadMessage.set('Upload failed. Check the file type, size, and API connection.'); },
     });
   }
