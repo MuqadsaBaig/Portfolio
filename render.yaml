@@ -1,0 +1,61 @@
+services:
+  - type: web
+    name: muqadsa-portfolio-api
+    runtime: node
+    plan: free
+    region: singapore
+    buildCommand: npm ci && npm run build:api && npm prune --omit=dev
+    startCommand: npm run start -w @portfolio/api
+    healthCheckPath: /api/health
+    autoDeployTrigger: commit
+    envVars:
+      - key: DATABASE_URL
+        sync: false
+      - key: DATABASE_SSL
+        value: "true"
+      - key: JWT_SECRET
+        generateValue: true
+      - key: JWT_EXPIRES_IN
+        value: 8h
+      - key: ADMIN_EMAIL
+        sync: false
+      - key: ADMIN_PASSWORD
+        sync: false
+      - key: CORS_ORIGIN
+        fromService:
+          name: muqadsa-portfolio
+          type: web
+          envVarKey: RENDER_EXTERNAL_URL
+      - key: TRUST_PROXY
+        value: "true"
+      - key: RATE_LIMIT_MAX
+        value: "100"
+      - key: RATE_LIMIT_WINDOW
+        value: 1 minute
+
+  - type: web
+    name: muqadsa-portfolio
+    runtime: static
+    buildCommand: npm ci && npm run build:web:render
+    staticPublishPath: apps/web/dist/web/browser
+    autoDeployTrigger: commit
+    envVars:
+      - key: API_URL
+        fromService:
+          name: muqadsa-portfolio-api
+          type: web
+          envVarKey: RENDER_EXTERNAL_URL
+    headers:
+      - path: /*
+        name: X-Content-Type-Options
+        value: nosniff
+      - path: /*
+        name: Referrer-Policy
+        value: strict-origin-when-cross-origin
+      - path: /*
+        name: Permissions-Policy
+        value: camera=(), microphone=(), geolocation=()
+    routes:
+      - type: rewrite
+        source: /*
+        destination: /index.html
