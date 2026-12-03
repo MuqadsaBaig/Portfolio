@@ -2,31 +2,22 @@
   "name": "muqadsa-nawaz-portfolio",
   "version": "1.0.0",
   "private": true,
-  "workspaces": [
-    "apps/*",
-    "packages/*"
-  ],
+  "type": "module",
   "scripts": {
-    "dev": "npm run build -w @portfolio/shared && concurrently -n WEB,API -c cyan,green \"npm run start -w @portfolio/web\" \"npm run start:dev -w @portfolio/api\"",
-    "dev:full": "docker compose up -d postgres && npm run dev",
-    "db:up": "docker compose up -d postgres",
-    "db:down": "docker compose down",
-    "build": "npm run build -w @portfolio/shared && npm run build -w @portfolio/api && npm run build -w @portfolio/web",
-    "build:api": "npm run build -w @portfolio/shared && npm run build -w @portfolio/api",
-    "build:web:render": "npm run build -w @portfolio/shared && npm run build -w @portfolio/web && node scripts/write-web-config.mjs",
-    "test": "npm run test -w @portfolio/api && npm run test -w @portfolio/web",
-    "typecheck": "npm run typecheck -w @portfolio/shared && npm run typecheck -w @portfolio/api && npm run typecheck -w @portfolio/web",
-    "format": "prettier --write \"{apps,packages}/**/*.{ts,html,css,json,md}\""
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "react-router-dom": "^7.18.7"
   },
   "devDependencies": {
-    "concurrently": "^9.2.1",
-    "prettier": "^3.6.2"
+    "@vitejs/plugin-react": "^5.2.0",
+    "vite": "^7.3.8"
   },
   "engines": {
     "node": ">=20.19"
-  },
-  "dependencies": {
-    "@neon/config": "^1.9.4",
-    "@neon/env": "^1.6.5"
   }
 }

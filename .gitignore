@@ -1,10 +1,6 @@
 node_modules/
 dist/
-.angular/
-coverage/
-.env
-uploads/*
-!uploads/.gitkeep
-*.log
+.vite/
 .DS_Store
-.neon
+*.log
+pnpm-lock.yaml

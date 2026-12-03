@@ -1,0 +1,28 @@
+image: node:22-alpine
+
+pages:
+  stage: deploy
+  interruptible: true
+  variables:
+    # GitLab Pages project sites live under /<project>/. Deriving it from the
+    # CI project name keeps the build correct without hard-coding the path.
+    VITE_BASE_PATH: "/$CI_PROJECT_NAME/"
+  cache:
+    key:
+      files:
+        - package-lock.json
+    paths:
+      - node_modules/
+  before_script:
+    - npm ci
+  script:
+    - npm run build
+    # GitLab Pages serves this for deep links so React Router can take over.
+    - cp dist/index.html dist/404.html
+    - rm -rf public
+    - mv dist public
+  artifacts:
+    paths:
+      - public
+  rules:
+    - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH
